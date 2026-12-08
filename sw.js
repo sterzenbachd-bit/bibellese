@@ -1,6 +1,6 @@
 /* Service Worker: legt die App-Dateien im Gerätespeicher ab, damit die App ohne Netz startet.
    Bei jeder neuen App-Version CACHE hochzählen. */
-const CACHE = 'bibellese-1.0.0';
+const CACHE = 'bibellese-1.0.1';
 const FILES = ['./', './index.html', './style.css', './app.js', './plan.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

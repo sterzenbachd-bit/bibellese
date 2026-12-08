@@ -273,7 +273,7 @@ function viewLesen(arg) {
     if (p.sec[k]) h += '<div class="sec"><span class="eyebrow">' + LABELS[k] + '</span><div class="prose">' + prose(p.sec[k], refs) + '</div></div>';
   }
   if (p.steps.length === 4) {
-    h += '<div class="sec"><span class="eyebrow">' + LABELS.stille + '</span><div class="prose">' + plain(p.stilleHead) + '</div><a class="btn primary" href="#/stille/' + p.n + '">Stille beginnen</a></div>';
+    h += '<div class="sec" id="stille-sec"><span class="eyebrow">' + LABELS.stille + '</span><div class="prose">' + plain(p.stilleHead) + '</div><a class="btn primary" href="#/stille/' + p.n + '">Stille beginnen</a></div>';
   } else if (p.sec.stille) h += '<div class="sec"><span class="eyebrow">STILLE</span><div class="prose">' + plain(p.sec.stille) + '</div></div>';
   if (p.sec.gebet) h += '<div class="sec"><span class="eyebrow">GEBET</span><div class="prose">' + plain(p.sec.gebet) + '</div></div>';
   if (p.sec.lied) h += '<div class="sec"><span class="eyebrow">LIEDSTROPHE</span><div class="prose">' + lied(p.sec.lied) + '</div></div>';
@@ -476,13 +476,18 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLayer
 
 /* ---------- Routing ---------- */
 const VIEWS = { heute: viewHeute, lesen: viewLesen, stille: viewStille, einfuegen: viewEinfuegen, reihe: viewReihe, einstellungen: viewEinstellungen };
+let lastName = '';
 function route(keepScroll) {
   stopStille(); closeLayer();
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
   document.body.classList.toggle('stille', name === 'stille');
   const y = window.scrollY;
+  const fromStille = lastName === 'stille' && name === 'lesen';
+  lastName = name;
   (VIEWS[name] || viewHeute)(arg);
-  window.scrollTo(0, keepScroll === true ? y : 0);
+  const sec = fromStille ? document.getElementById('stille-sec') : null;
+  if (sec) sec.scrollIntoView({ block: 'center' });
+  else window.scrollTo(0, keepScroll === true ? y : 0);
 }
 window.addEventListener('hashchange', () => route());
 
